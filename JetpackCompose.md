@@ -96,3 +96,25 @@ StateObjectの方かしら？こちらもinterfaceだった。
 setterを呼んだら何が起こるのかは良く分からないが、
 とりあえず呼ぶものだ、という事だけ分かれば実装は出来る。
 そしてたぶんrecomposeのための賢い差分検出みたいなのが裏で動くのだろう。
+
+### サンプルを眺める
+
+Jetchatを試してみたが、スクロール遅っ！駄目じゃん。
+
+JetNewsも試してみたがスクロールガタガタ。うーん、さすがにこれは使い物にならないのでは？
+
+### 高階関数
+
+Markdownのrendererをどうカスタマイザブルに作るか、と考えていて、Composableの高階関数の扱いってどんなだろう？とググっていて以下を見つける。
+
+[SO: How should a composable higher order function be referenced with Jetpack Compose?](https://stackoverflow.com/questions/62362663/how-should-a-composable-higher-order-function-be-referenced-with-jetpack-compose)
+
+関数を渡すのは動いて無くてlambdaでラップすれば良い、との事で、それ自体は直してほしい制約だがおいといて、
+アノテーションをつけたパラメータを取るのはOKっぽいな。
+
+このパラメータをdataオブジェクトに入れるのは平気なのかしら？上のバグのメカニズムがわからないので何ができて何ができないのか良くわからないな。まぁ最悪ずらずらとパラメータで全部渡せば良い訳だが。
+
+余談だが、higher order functionとjetpack composeでググってて見つかった以下の公式ドキュメント、
+[Kotlin for Jetpack Compose#Higher-order functions and lambda expressions](https://developer.android.com/jetpack/compose/kotlin#higher-order)
+
+onclickがラムダで渡せるから高階関数です、っていや、知りたいのはそこじゃないだろ…と思ってしまった。実際バグってる訳だが。
