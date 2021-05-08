@@ -1,4 +1,4 @@
-Jetpack Composeを学ぶ。WikiNameはJetPackとしてしまったが、Jetpackが正解か。
+Jetpack Composeを学ぶ。
 
 ### 公式チュートリアル
 
