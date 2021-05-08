@@ -41,3 +41,28 @@ Code Searchで見るとこれか？
 この先も見ないとちゃんとした事は分からんが、まぁだいたい想像はつくからこの辺でいいか。
 
 それにしてもやはりセンスが感じられないよなぁ、この辺。複雑な物を下手に隠して「あなたたちは気にしなくていいですよ」という態度、アプリ開発やった事無い素人っぽさを感じる。
+
+さて、ViewModelがlifecycleをどう認識するかはだいたい分かったが、これではViewModelの中のLiveDataはactivityのイベントを知る方法が無く見えるな。
+イベントを受け取る側はどう定義しているんだろう？
+と続きを見ると以下。
+
+```kotlin
+    private val model: NameViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        // Other code to setup the activity...
+
+        // Create the observer which updates the UI.
+        val nameObserver = Observer<String> { newName ->
+            // Update the UI, in this case, a TextView.
+            nameTextView.text = newName
+        }
+
+        // Observe the LiveData, passing in this activity as the LifecycleOwner and the observer.
+        model.currentName.observe(this, nameObserver)
+    }
+```
+
+observeする時に渡す訳だ。LifecycleOwnerというヤツだな。これは割と悪くない作りだな。

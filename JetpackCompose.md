@@ -23,8 +23,6 @@ recompositionというのがどういうものかをもうちょっと理解し�
 
 state hoistあたりまで読んで、Thinking in Composeの方を読む事にする。
 
-[[LiveData]]が例で使われているのでこちらも軽く読む。
-
 ### Thinking in Compose
 
 - [Thinking in Compose](https://developer.android.com/jetpack/compose/mental-model)
@@ -37,3 +35,64 @@ production qualityなappのためのrecommendationというならまずプロダ
 で戻ってThinking in Compose。recompositionはeventに応じてステートが更新された後にUIが再構成される事をrecompositionと呼ぶらしい。ふむふむ。
 
 英語的にわかりにくい所。skip to AはAまで飛ぶ、でAは実行されて、skip AはAが飛ばされる。なかなかややこしい。
+
+### State続き
+
+Thinking in Composeを読み終わって概要を理解したので、Stateの続きを眺める。
+
+[[LiveData]]が例で使われているのでこちらも軽く読む。だいたい理解したので続きを見る。
+
+```kotlin
+@Composable
+fun HelloScreen(helloViewModel: HelloViewModel = viewModel()) {
+    // by default, viewModel() follows the Lifecycle as the Activity or Fragment
+    // that calls HelloScreen(). This lifecycle can be modified by callers of HelloScreen.
+
+    // name is the current value of [helloViewModel.name]
+    // with an initial value of ""
+    val name: String by helloViewModel.name.observeAsState("")
+    HelloContent(name = name, onNameChange = { helloViewModel.onNameChange(it) })
+}
+```
+
+`viewModel()`は[[LiveData]]の方で見た`viewModels()`と同じようなもんだろう。
+
+で、nameはObservableとして作っていて、onNameChangeで更新するんだな。
+なんかこの辺はMVVMの迂遠さと同じものがあるね。
+
+overveAsStateってStateと単なるOvservableって別物なのかね。何が違うのかしら？[Stateのドキュメント](https://developer.android.com/reference/kotlin/androidx/compose/runtime/State)を読んでも良く分からんが、まぁComposeが使うためのクラスなんだろう。interfaceと言っているので、実装は特に無くてフックするための場所として使われるのかね。
+
+その後この辺の解説があるがいまいちだな。syntax sugarって単なるdelegateやん。
+
+そのまま読み進めて、ExpandingCardの所でMutableStateの解説があるな。Observableだ、と言い切ってるが、subscribeする口が無いように見えるんだが…
+こういうのはちゃんとコード読まないと良く分からないよなぁ。
+
+そのまま`Use other types of state in Jetpack Compose`という所を読むと、ObservableからStateへのadapterの書き方はbuiltinの実装を見てくれ、とか書いてあるがリンクが無い。
+読まないといけないって分かってるならリンク貼れよなぁ…
+
+とりあえずLiveDataのadapterでも見てみるか？`observeAsState`で検索すると、これか？
+
+[https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime-livedata/src/main/java/androidx/compose/runtime/livedata/LiveDataAdapter.kt;l=41?q=%20observeAsState](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime-livedata/src/main/java/androidx/compose/runtime/livedata/LiveDataAdapter.kt;l=41?q=%20observeAsState)
+
+ようするに、`mutableStateOf`で作ったオブジェクトをrememberした物をフィールドに持っておいて、
+setterを呼び出せば良いのか。
+やはりこれにsetするとなにかリスナが実行されるのだろうな。
+
+mutableStateOfの実装にたどり着くのは結構苦労したがこれか？
+
+[https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/commonMain/kotlin/androidx/compose/runtime/SnapshotState.kt;l=63?q=fun%20%3CT%20:%20Any%3F%3E%20mutableStateOf](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/commonMain/kotlin/androidx/compose/runtime/SnapshotState.kt;l=63?q=fun%20%3CT%20:%20Any%3F%3E%20mutableStateOf)
+
+やっぱりローカルにコード持つ方が良さそうだなぁ。
+で、createSnapshotMutableStateを見ると以下。
+
+[https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/commonMain/kotlin/androidx/compose/runtime/SnapshotState.kt;l=119?q=createSnapshotMutableState](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:compose/runtime/runtime/src/commonMain/kotlin/androidx/compose/runtime/SnapshotState.kt;l=119?q=createSnapshotMutableState)
+
+ちょっとちゃんと追い切るのは大変だが、`SnapshotMutableStateImpl`が作られるのかな。
+setterを見ると別段onChange的なのを呼んでないが、どうやって知るんだろう？
+なんか変更の履歴を持つようなクラスっぽいが。`SnapshotMutableState`の方はどうなっているのかしら？interfaceだった。
+StateObjectの方かしら？こちらもinterfaceだった。
+
+ちょっと深入りしすぎているので一旦撤退しておこう。
+setterを呼んだら何が起こるのかは良く分からないが、
+とりあえず呼ぶものだ、という事だけ分かれば実装は出来る。
+そしてたぶんrecomposeのための賢い差分検出みたいなのが裏で動くのだろう。
