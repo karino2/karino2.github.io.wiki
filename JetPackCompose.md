@@ -23,6 +23,8 @@ recompositionというのがどういうものかをもうちょっと理解し�
 
 state hoistあたりまで読んで、Thinking in Composeの方を読む事にする。
 
+[[LiveData]]が例で使われているのでこちらも軽く読む。
+
 ### Thinking in Compose
 
 - [Thinking in Compose](https://developer.android.com/jetpack/compose/mental-model)
@@ -33,3 +35,5 @@ ViewModelからリンクされていた[Guide to app architecture](https://devel
 production qualityなappのためのrecommendationというならまずプロダクション作れと言いたい。
 
 で戻ってThinking in Compose。recompositionはeventに応じてステートが更新された後にUIが再構成される事をrecompositionと呼ぶらしい。ふむふむ。
+
+英語的にわかりにくい所。skip to AはAまで飛ぶ、でAは実行されて、skip AはAが飛ばされる。なかなかややこしい。
