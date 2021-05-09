@@ -1,5 +1,7 @@
 Jetpack Composeを学ぶ。
 
+- [公式Doc: SpanStyle](https://developer.android.com/reference/kotlin/androidx/compose/ui/text/SpanStyle) リンク切れが多いのでエントリーポイントとしてSpanStyleのリンクを貼っておく。
+
 ### 公式チュートリアル
 
 - [公式tutorial](https://developer.android.com/jetpack/compose/tutorial)
@@ -118,3 +120,15 @@ Markdownのrendererをどうカスタマイザブルに作るか、と考えて�
 [Kotlin for Jetpack Compose#Higher-order functions and lambda expressions](https://developer.android.com/jetpack/compose/kotlin#higher-order)
 
 onclickがラムダで渡せるから高階関数です、っていや、知りたいのはそこじゃないだろ…と思ってしまった。実際バグってる訳だが。
+
+### MarkdownComposerを作ってみる
+
+- [https://github.com/karino2/MDTouch](https://github.com/karino2/MDTouch)
+
+[Rendering Markdown with Jetpack Compose](https://www.hellsoft.se/rendering-markdown-with-jetpack-compose/)とだいたい同じようなものだが、jetbrainのヤツで、もうちょっと汎用的に使えるような物を作ってみようと思う。
+といっても最初から汎用的にするつもりは無いけど。
+
+- [Rendering Markdown with Jetpack Compose](https://www.hellsoft.se/rendering-markdown-with-jetpack-compose/)
+  - [GitHubの実装の部分](https://github.com/ErikHellman/MarkdownComposer/blob/master/app/src/main/java/se/hellsoft/markdowncomposer/MarkdownComposer.kt)
+- [JetBrains/markdown](https://github.com/JetBrains/markdown)
+- [CommonMark spec](https://spec.commonmark.org/0.29/)
