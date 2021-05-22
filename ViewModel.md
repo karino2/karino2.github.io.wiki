@@ -12,6 +12,9 @@
 
 中途半端だな。[Saved State module](https://developer.android.com/topic/libraries/architecture/viewmodel-savedstate)というのを使うらしい。微妙…
 
+公式ドキュメントからこういう重要な情報がブログにリンクが貼られていて、それがすでに古くなっているってダメじゃないかね。
+ブログじゃなくて公式ドキュメントに書いてよ。
+
 ### コード読み
 
 ViewModelとViewModelProviderのソースコードはこの辺。
