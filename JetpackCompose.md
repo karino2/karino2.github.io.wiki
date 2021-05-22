@@ -132,3 +132,9 @@ onclickがラムダで渡せるから高階関数です、っていや、知り�
   - [GitHubの実装の部分](https://github.com/ErikHellman/MarkdownComposer/blob/master/app/src/main/java/se/hellsoft/markdowncomposer/MarkdownComposer.kt)
 - [JetBrains/markdown](https://github.com/JetBrains/markdown)
 - [CommonMark spec](https://spec.commonmark.org/0.29/)
+
+### Testing
+
+[https://developer.android.com/jetpack/compose/testing](https://developer.android.com/jetpack/compose/testing)
+
+動画だけ見た。Unit Testじゃないが、通常のロボット系ツール使うものに比べるとrobustでまぁまぁの落とし所かもしれない。

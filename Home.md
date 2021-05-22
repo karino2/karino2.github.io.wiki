@@ -8,3 +8,4 @@ TeFWikiのファイルのうち公開しても良さそうなものをハード�
 
 - [[JetpackCompose]]
 - [[LiveData]]
+- [[ViewModel]]
