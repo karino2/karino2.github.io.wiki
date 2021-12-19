@@ -1,8 +1,6 @@
-# karino2 Wiki
+# karino2 Wikiの跡地
 
-TeFWiki公開用の GItHubのWIki。
-
-TeFWikiのファイルのうち公開しても良さそうなものをハードリンクを貼ってpushする。
+今は[Home - RandomThoughts](https://karino2.github.io/RandomThoughts/Home)に移動しました。
 
 ### Android
 
